@@ -1,0 +1,19 @@
+{% extends "store/base.html" %}
+
+{% block title %}Заказ оформлен{% endblock %}
+
+{% block content %}
+<section class="success-page">
+    <div class="success-content">
+        <div class="success-icon">✓</div>
+        <h1 class="success-title">Спасибо!</h1>
+        <p class="success-text">
+            Ваш заказ №{{ order.id }} успешно оформлен.<br>
+            Мы отправили подтверждение на {{ order.email }}.
+        </p>
+        <a href="{% url 'store:product_list' %}" class="btn-apple-primary">
+            Вернуться в магазин
+        </a>
+    </div>
+</section>
+{% endblock %}

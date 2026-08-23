@@ -1,0 +1,47 @@
+{% extends "store/base.html" %}
+
+{% block title %}Оформление заказа{% endblock %}
+
+{% block content %}
+<section class="checkout-page">
+    <h1 class="checkout-title">Оформление заказа</h1>
+
+    <div class="checkout-grid">
+        <div class="checkout-form">
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="form-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div style="color: #d70015; font-size: 13px; margin-top: 6px;">
+                            {{ field.errors|striptags }}
+                        </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                <button type="submit" class="btn-apple-primary" style="margin-top: 16px; width: 100%;">
+                    Подтвердить заказ
+                </button>
+            </form>
+        </div>
+
+        <div class="order-summary">
+            <h2 class="order-summary-title">Ваш заказ</h2>
+            {% for item in cart %}
+            <div class="order-item">
+                <span>{{ item.quantity }} × {{ item.product.title }}</span>
+                <span>{{ item.total_price }} руб.</span>
+            </div>
+            {% empty %}
+            <p style="color: #707070;">Корзина пуста</p>
+            {% endfor %}
+            <div class="order-total">
+                <span>Итого</span>
+                <span>{{ cart.get_total_price }} руб.</span>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

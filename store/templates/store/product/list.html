@@ -1,0 +1,138 @@
+{% extends "store/base.html" %}
+
+{% block title %}
+    {% if category %}
+        {{ category.name }}
+    {% else %}
+        Все товары
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+
+<section class="catalog-hero">
+
+    <div class="catalog-eyebrow">
+        Мой Магазин
+    </div>
+
+    <h1 class="catalog-title">
+        {% if category %}
+            {{ category.name }}
+        {% else %}
+            Все товары
+        {% endif %}
+    </h1>
+
+    <p class="catalog-subtitle">
+        Выберите товар, который подходит именно вам.
+    </p>
+
+</section>
+
+
+<section class="categories-section">
+    <div class="categories">
+
+        <a href="{% url 'store:product_list' %}"
+           class="category-item {% if not category %}active{% endif %}">
+            Все товары
+        </a>
+
+        {% for c in categories %}
+            <a href="{{ c.get_absolute_url }}"
+               class="category-item {% if category and category.slug == c.slug %}active{% endif %}">
+                {{ c.name }}
+            </a>
+        {% endfor %}
+
+    </div>
+</section>
+
+
+<section class="products-section">
+
+    <div class="products-header">
+
+        <h2 class="products-heading">
+            {% if category %}
+                {{ category.name }}
+            {% else %}
+                Каталог
+            {% endif %}
+        </h2>
+
+        <div class="products-count">
+            {{ products|length }} товаров
+        </div>
+
+    </div>
+
+
+    <div class="products-grid">
+
+        {% for product in products %}
+
+            <article class="product-card">
+
+                <div>
+
+                    <div class="product-image-wrapper">
+
+                        {% if product.image %}
+
+                            <img
+                                src="{{ product.image.url }}"
+                                alt="{{ product.title }}"
+                            >
+
+                        {% else %}
+
+                            <div class="no-image">
+                                Нет фото
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="product-info">
+
+                        <h3 class="product-title">
+                            {{ product.title }}
+                        </h3>
+
+                        <div class="product-price">
+                            {{ product.price }} руб.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="{{ product.get_absolute_url }}"
+                    class="btn-apple-primary w-100"
+                >
+                    Подробнее
+                </a>
+
+            </article>
+
+        {% empty %}
+
+            <div class="text-center py-5">
+                <p style="color: #707070;">
+                    В этой категории пока нет товаров.
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "store/base.html" %}
+
+{% block title %}
+    {{ product.title }}
+{% endblock %}
+
+{% block content %}
+
+<section class="product-detail">
+
+    <div class="product-detail-grid">
+
+        <!-- PRODUCT IMAGE -->
+
+        <div class="detail-image">
+
+            {% if product.image %}
+
+                <img
+                    src="{{ product.image.url }}"
+                    alt="{{ product.title }}"
+                >
+
+            {% else %}
+
+                <div class="no-image">
+                    Нет фото
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- PRODUCT INFO -->
+
+        <div class="detail-info">
+
+            <div class="detail-eyebrow">
+                Мой Магазин
+            </div>
+
+            <h1 class="detail-title">
+                {{ product.title }}
+            </h1>
+
+            <p class="detail-price">
+                {{ product.price }} руб.
+            </p>
+
+            <div class="detail-description">
+                {{ product.description|linebreaks }}
+            </div>
+
+
+            <form
+                action="{% url 'store:cart_add' product.id %}"
+                method="post"
+            >
+
+                {% csrf_token %}
+
+                <div class="detail-actions">
+
+                    {{ cart_product_form.quantity }}
+
+                    <button
+                        type="submit"
+                        class="btn-apple-primary"
+                    >
+                        Добавить в корзину
+                    </button>
+
+                    <a
+                        href="{% url 'store:product_list' %}"
+                        class="btn-apple-outline"
+                    >
+                        К каталогу
+                    </a>
+
+                </div>
+
+            </form>
+
+            <a
+                href="{% url 'store:product_list' %}"
+                class="back-link"
+            >
+                ← Вернуться к товарам
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
