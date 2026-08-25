@@ -174,6 +174,9 @@
             font-size: 12px;
             line-height: 1;
             letter-spacing: -0.022em;
+                        
+
+            
         }
 
         .nav-link {
@@ -976,9 +979,17 @@
                 Все товары
             </a>
 
+
             <a class="nav-link" href="{% url 'store:product_list' %}">
                 Каталог
             </a>
+                  {% if user.is_authenticated %}
+                    <span class="nav-link" style="color: #1d1d1f;">{{ user.username }}</span>
+                    <a class="nav-link" href="{% url 'store:logout' %}">Выйти</a>
+                    {% else %}
+                    <a class="nav-link" href="{% url 'store:login' %}">Вход</a>
+                    <a class="nav-link" href="{% url 'store:register' %}">Регистрация</a>
+                  {% endif %}
         </div>
 
         <a href="{% url 'store:cart_detail' %}" class="cart-link">

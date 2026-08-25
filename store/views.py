@@ -87,3 +87,55 @@ def order_create(request):
         'cart': cart,
         'form': form
     })
+
+from django.contrib.auth import login, logout
+from django.contrib import messages
+from .forms import LoginForm, RegisterForm
+
+
+def user_login(request):
+    if request.user.is_authenticated:
+        return redirect('store:product_list')
+
+    if request.method == 'POST':
+        form = LoginForm(request, data=request.POST)
+        if form.is_valid():
+            user = form.get_user()
+            login(request, user)
+            messages.success(request, f'Добро пожаловать, {user.username}!')
+            next_url = request.GET.get('next') or request.POST.get('next')
+            if next_url:
+                return redirect(next_url)
+            return redirect('store:product_list')
+    else:
+        form = LoginForm()
+
+    return render(request, 'store/account/login.html', {
+        'form': form,
+        'next': request.GET.get('next', ''),
+    })
+
+
+def user_register(request):
+    if request.user.is_authenticated:
+        return redirect('store:product_list')
+
+    if request.method == 'POST':
+        form = RegisterForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            messages.success(request, 'Регистрация прошла успешно!')
+            return redirect('store:product_list')
+    else:
+        form = RegisterForm()
+
+    return render(request, 'store/account/register.html', {
+        'form': form,
+    })
+
+
+def user_logout(request):
+    logout(request)
+    messages.info(request, 'Вы вышли из аккаунта.')
+    return redirect('store:product_list')
